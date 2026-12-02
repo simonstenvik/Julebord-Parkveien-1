@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Julebord 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegant, varm og litt fleipete – en vennegjeng som pynter seg
+   IDEA: et trykt invitasjonskort med gullfolie, som et menykort på et fint bord
+   PICTURE: to champagneglass som skåler under en granbuegirlander med bobler
+   COLOUR and TYPE: dyp grangrønn bunn, gull aksent, bærrød detalj; Fraunces + DM Sans
+   LAYOUT: ett kort sentrert, bilde øverst, program som liste med store tider, kalenderknapper nederst */
+:root{color-scheme:light dark;
+  --bg:light-dark(#0f3a2c,#08201a);
+  --card:light-dark(#fbf8f1,#11291f);
+  --ink:light-dark(#1d2a24,#f1ece0);
+  --soft:light-dark(#55625b,#b9c2b8);
+  --gold:light-dark(#a8792a,#e0b45e);
+  --berry:light-dark(#b3263a,#ef5d6f);
+  --line:light-dark(#e4dccb,#24443a);
+  --pine:light-dark(#1f5a43,#3f8a69);}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(circle at 15% 10%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.06) 0 1.5px,transparent 2.5px),radial-gradient(circle at 40% 80%,rgba(255,255,255,.05) 0 2px,transparent 3px);
+  background-size:140px 140px,110px 110px,170px 170px}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(16px,4vw,40px) 14px 48px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  outline:1px solid var(--gold);outline-offset:-10px}
+.fig{position:relative;height:clamp(210px,52vw,270px);background:linear-gradient(180deg,light-dark(#f3ecdc,#163628),var(--card))}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.head{text-align:center;padding:4px 28px 8px}
+.kicker{color:var(--berry);font-weight:700;font-size:14px;margin:0}
+h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,11vw,52px);line-height:1.05;margin:6px 0 6px;text-wrap:balance}
+h1 em{font-weight:400}
+.date{font-family:Fraunces,Georgia,serif;font-size:21px;margin:0;color:var(--ink)}
+.intro{color:var(--soft);max-width:40ch;margin:14px auto 0}
+.count{display:flex;justify-content:center;gap:10px;margin:22px 0 4px;flex-wrap:wrap}
+.count div{min-width:64px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;text-align:center}
+.count b{display:block;font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
+.count span{font-size:13px;color:var(--soft)}
+.sec{padding:22px 28px;border-top:1px dashed var(--line)}
+h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:21px;margin:0 0 12px;color:var(--gold)}
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:82px minmax(0,1fr);gap:14px;padding:10px 0}
+.prog li+li{border-top:1px solid var(--line)}
+.t{font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;white-space:nowrap;color:var(--pine)}
+.what{font-weight:700;font-size:17px}
+.where{color:var(--soft)}
+.map{display:inline-block;margin-top:4px;color:var(--berry);font-weight:500;text-underline-offset:3px;padding:6px 0}
+.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.facts span{display:block;font-size:13px;color:var(--soft)}
+.facts b{font-weight:700}
+.cal{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 18px;border-radius:999px;
+  font:600 16px/1.2 "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--pine);
+  background:transparent;color:var(--ink)}
+.btn.main{background:var(--pine);color:#fff;border-color:var(--pine)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0;min-height:1em}
+.foot{text-align:center;padding:20px 28px 28px;border-top:1px dashed var(--line)}
+.foot p{margin:0}
+.sign{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:19px;color:var(--gold);margin-top:4px!important}
+.bub{animation:rise 4s ease-in infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-46px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.bub{animation:none;opacity:.7}}
+@media(max-width:420px){.sec{padding:20px 20px}.head{padding:4px 20px 8px}.prog li{grid-template-columns:70px minmax(0,1fr)}.t{font-size:24px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<article class="card">
+  <div class="fig" aria-hidden="true">
+    <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+        <linearGradient id="fizz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98a"/><stop offset="1" stop-color="#d9a441"/></linearGradient>
+        <g id="needle"><path d="M0 0 l-9 -6 M0 0 l9 -6 M0 8 l-9 -6 M0 8 l9 -6 M0 16 l-8 -5 M0 16 l8 -5" stroke="var(--pine)" stroke-width="3" stroke-linecap="round" fill="none"/></g>
+        <g id="ball"><circle r="9" fill="var(--berry)"/><circle r="3" cx="-3" cy="-3" fill="#fff" opacity=".45"/></g>
+        <g id="coupe">
+          <path d="M-44 0 Q-40 38 0 42 Q40 38 44 0 Z" fill="url(#fizz)"/>
+          <path d="M-44 0 Q-40 38 0 42 Q40 38 44 0" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+          <ellipse rx="44" ry="7" fill="#fbe7b0" stroke="var(--gold)" stroke-width="2.5"/>
+          <path d="M-30 6 Q-28 26 -8 32" stroke="url(#glass)" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M0 42 L0 92" stroke="var(--gold)" stroke-width="4"/>
+          <ellipse cy="94" rx="26" ry="6" fill="var(--gold)"/>
+        </g>
+      </defs>
+      <!-- garland -->
+      <path d="M-10 18 Q100 70 200 40 T410 18" fill="none" stroke="var(--pine)" stroke-width="5"/>
+      <g>
+        <use href="#needle" transform="translate(30 32) rotate(-60)"/><use href="#needle" transform="translate(70 48) rotate(-70)"/>
+        <use href="#needle" transform="translate(115 56) rotate(-85)"/><use href="#needle" transform="translate(160 50) rotate(-95)"/>
+        <use href="#needle" transform="translate(240 36) rotate(-80)"/><use href="#needle" transform="translate(285 34) rotate(-90)"/>
+        <use href="#needle" transform="translate(330 30) rotate(-105)"/><use href="#needle" transform="translate(372 24) rotate(-110)"/>
+      </g>
+      <use href="#ball" x="52" y="58"/><use href="#ball" x="138" y="68"/><use href="#ball" x="262" y="50"/><use href="#ball" x="350" y="42"/>
+      <circle cx="200" cy="44" r="6" fill="var(--gold)"/>
+      <!-- shadow -->
+      <ellipse cx="200" cy="236" rx="120" ry="8" fill="#000" opacity=".12"/>
+      <!-- glasses clinking -->
+      <use href="#coupe" transform="translate(150 136) rotate(14)"/>
+      <use href="#coupe" transform="translate(250 136) rotate(-14)"/>
+      <!-- sparkle -->
+      <path d="M200 96 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="var(--gold)"/>
+      <!-- bubbles -->
+      <g fill="#fff8dc">
+        <circle class="bub" cx="140" cy="148" r="3"/>
+        <circle class="bub" cx="158" cy="152" r="2" style="animation-delay:1.2s"/>
+        <circle class="bub" cx="246" cy="150" r="2.5" style="animation-delay:.6s"/>
+        <circle class="bub" cx="262" cy="146" r="2" style="animation-delay:2s"/>
+        <circle class="bub" cx="150" cy="142" r="1.6" style="animation-delay:2.8s"/>
+        <circle class="bub" cx="254" cy="156" r="1.8" style="animation-delay:3.3s"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="head">
+    <p class="kicker">Du er herved invitert til</p>
+    <h1>Julebord <em>2026</em></h1>
+    <p class="date">Fredag 11. desember</p>
+    <p class="intro">Finn frem pyntetøyet og det gode humøret. Vi starter med bobler og avslutter med en god middag – med ditt selskap i midten.</p>
+    <div class="count" id="count" aria-live="polite"></div>
+  </header>
+
+  <section class="sec">
+    <h2>Kveldens program</h2>
+    <ol class="prog">
+      <li>
+        <div class="t">19:00</div>
+        <div>
+          <div class="what">Aperitiff</div>
+          <div class="where">Parkveien 1, Trondheim</div>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Parkveien%201%2C%20Trondheim">Vis i kart →</a>
+        </div>
+      </li>
+      <li>
+        <div class="t">20:00</div>
+        <div>
+          <div class="what">Julemiddag</div>
+          <div class="where">Bakklandet Skydsstation</div>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Bakklandet%20Skydsstation%2C%20Trondheim">Vis i kart →</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Godt å vite</h2>
+    <div class="facts">
+      <div><span>Antrekk</span><b>Pent</b></div>
+      <div><span>Arrangør</span><b>Festkomiteen i Parkveien 1</b></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Sett av datoen</h2>
+    <div class="cal">
+      <button class="btn main" id="ics" type="button" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Legg til i kalender (iPhone / Outlook)
+      </button>
+      <a class="btn" id="gcal" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+        Legg til i Google Kalender
+      </a>
+      <a class="btn" id="ocal" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 15h8"/></svg>
+        Legg til i Outlook på nett
+      </a>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <footer class="foot">
+    <p>Vel møtt – vi gleder oss!</p>
+    <p class="sign">Hilsen Festkomiteen</p>
+  </footer>
+</article>
+</main>
+
+<script>
+{
+  const ev = {
+    title: 'Julebord 2026',
+    start: '20261211T180000Z',
+    end: '20261211T230000Z',
+    startDate: new Date('2026-12-11T18:00:00Z'),
+    location: 'Parkveien 1, Trondheim',
+    details: '19:00 Aperitiff i Parkveien 1\n20:00 Julemiddag på Bakklandet Skydsstation\nAntrekk: Pent\nArrangør: Festkomiteen i Parkveien 1'
+  };
+
+  const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent(ev.title)
+    + '&dates=' + ev.start + '/' + ev.end
+    + '&details=' + encodeURIComponent(ev.details)
+    + '&location=' + encodeURIComponent(ev.location)
+    + '&ctz=Europe/Oslo';
+  document.getElementById('gcal').href = g;
+
+  const o = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent'
+    + '&subject=' + encodeURIComponent(ev.title)
+    + '&startdt=2026-12-11T18:00:00Z&enddt=2026-12-11T23:00:00Z'
+    + '&body=' + encodeURIComponent(ev.details)
+    + '&location=' + encodeURIComponent(ev.location);
+  document.getElementById('ocal').href = o;
+
+  const esc = s => s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Festkomiteen//Julebord//NO','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:julebord-2026-parkveien1@festkomiteen',
+    'DTSTAMP:20261201T090000Z',
+    'DTSTART:' + ev.start,
+    'DTEND:' + ev.end,
+    'SUMMARY:' + esc(ev.title),
+    'LOCATION:' + esc(ev.location),
+    'DESCRIPTION:' + esc(ev.details),
+    'BEGIN:VALARM','TRIGGER:-PT3H','ACTION:DISPLAY','DESCRIPTION:Julebord i kveld!','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+
+  const note = document.getElementById('note');
+  const icsBtn = document.getElementById('ics');
+  let dl = null;
+  if (window.claude && typeof window.claude.use === 'function') {
+    window.claude.use('downloads').then(d => {
+      if (d) { dl = d; icsBtn.hidden = false; }
+    }).catch(() => {});
+  }
+  if (!window.claude) icsBtn.hidden = false;
+  icsBtn.addEventListener('click', async () => {
+    if (!dl) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = 'julebord-2026.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      note.textContent = 'Åpne filen for å legge julebordet i kalenderen din.';
+      return;
+    }
+    try {
+      await dl.save({ filename: 'julebord-2026.ics', data: new Blob([ics], { type: 'text/calendar' }) });
+      note.textContent = 'Åpne filen for å legge julebordet i kalenderen din.';
+    } catch (e) {
+      try {
+        await dl.save({ filename: 'julebord-2026.ics', data: ics });
+        note.textContent = 'Åpne filen for å legge julebordet i kalenderen din.';
+      } catch (e2) {
+        note.textContent = 'Nedlastingen ble avbrutt. Bruk gjerne Google- eller Outlook-knappen.';
+      }
+    }
+  });
+
+  const box = document.getElementById('count');
+  const tick = () => {
+    const ms = ev.startDate - new Date();
+    if (ms <= 0) {
+      box.innerHTML = ms > -5 * 3600e3 ? '<div><b>Skål!</b><span>Det er i kveld</span></div>' : '';
+      return;
+    }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    box.innerHTML = [[d,'dager'],[h,'timer'],[m,'min']]
+      .map(([n,l]) => '<div><b>' + n + '</b><span>' + l + '</span></div>').join('');
+  };
+  tick();
+  setInterval(tick, 30000);
+}
+</script>
+</body>
+</html>
