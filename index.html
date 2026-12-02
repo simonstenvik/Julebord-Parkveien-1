@@ -51,6 +51,18 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
 .what{font-weight:700;font-size:17px}
 .where{color:var(--soft)}
 .t.sm{font-size:20px;padding-top:4px}
+.wx-now{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.wx-now b{font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1}
+.wx-now span{color:var(--soft)}
+.wx{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wx div{border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.wx .h{display:block;font-size:13px;color:var(--soft)}
+.wx .d{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.2}
+.wx .c{display:block;font-size:13px;line-height:1.25}
+.wx .r{display:block;font-size:13px;color:var(--pine)}
+.wx-msg{color:var(--soft);margin:0}
+.wx-src{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:420px){.wx{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .map{display:inline-block;margin-top:4px;color:var(--berry);font-weight:500;text-underline-offset:3px;padding:6px 0}
 .facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .facts div{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
@@ -125,7 +137,7 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
     <p class="kicker">Du er herved invitert til</p>
     <h1>Julebord <em>2026</em></h1>
     <p class="date">Fredag 11. desember</p>
-    <p class="intro">Finn frem pyntetøyet og det gode humøret. Vi starter med bobler og avslutter med en god middag.</p>
+    <p class="intro">Finn frem pyntetøyet og det gode humøret. Vi starter med bobler, fortsetter med god middag og tar det mest sannsynlig videre ut på byen.</p>
     <div class="count" id="count" aria-live="polite"></div>
   </header>
 
@@ -156,6 +168,14 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
         </div>
       </li>
     </ol>
+  </section>
+
+  <section class="sec" id="wxsec">
+    <h2>Været i Trondheim</h2>
+    <div class="wx-now" id="wxnow"></div>
+    <p class="wx-msg" id="wxmsg">Henter værmelding …</p>
+    <div class="wx" id="wx"></div>
+    <p class="wx-src" id="wxsrc" hidden>Oppdateres automatisk. Værdata: Open-Meteo.</p>
   </section>
 
   <section class="sec">
@@ -277,6 +297,49 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
   };
   tick();
   setInterval(tick, 30000);
+
+  const WX = {0:'Klart',1:'Stort sett klart',2:'Delvis skyet',3:'Overskyet',45:'Tåke',48:'Rimtåke',
+    51:'Lett yr',53:'Yr',55:'Kraftig yr',56:'Underkjølt yr',57:'Underkjølt yr',61:'Lett regn',63:'Regn',65:'Kraftig regn',
+    66:'Underkjølt regn',67:'Underkjølt regn',71:'Lett snø',73:'Snø',75:'Kraftig snø',77:'Snøkorn',
+    80:'Regnbyger',81:'Regnbyger',82:'Kraftige byger',85:'Snøbyger',86:'Kraftige snøbyger',95:'Torden',96:'Torden med hagl',99:'Torden med hagl'};
+  const wxText = c => WX[c] || '–';
+  const num = v => Number.isFinite(+v) ? Math.round(+v) : null;
+  const wxNow = document.getElementById('wxnow'), wxMsg = document.getElementById('wxmsg'),
+        wxGrid = document.getElementById('wx'), wxSrc = document.getElementById('wxsrc');
+  const base = 'https://api.open-meteo.com/v1/forecast?latitude=63.4305&longitude=10.3951&timezone=Europe%2FOslo&wind_speed_unit=ms';
+  const loadWx = async () => {
+    try {
+      const r = await fetch(base + '&current=temperature_2m,weather_code,wind_speed_10m');
+      const j = await r.json();
+      const t = num(j.current && j.current.temperature_2m);
+      if (t !== null) {
+        wxNow.innerHTML = '<b>' + t + '°</b><span>Akkurat nå · ' + wxText(+j.current.weather_code) + ' · vind ' + num(j.current.wind_speed_10m) + ' m/s</span>';
+        wxSrc.hidden = false;
+      }
+    } catch (e) {}
+    try {
+      const r = await fetch(base + '&hourly=temperature_2m,weather_code,precipitation,wind_speed_10m&start_date=2026-12-11&end_date=2026-12-11');
+      if (!r.ok) throw new Error('nf');
+      const h = (await r.json()).hourly;
+      const hrs = [19, 20, 21, 22, 23];
+      const cells = hrs.map(x => {
+        const i = h.time.indexOf('2026-12-11T' + x + ':00');
+        if (i < 0 || h.temperature_2m[i] == null) return '';
+        const pr = Math.round((+h.precipitation[i] || 0) * 10) / 10;
+        return '<div><span class="h">kl. ' + x + '</span><span class="d">' + num(h.temperature_2m[i]) + '°</span><span class="c">' + wxText(+h.weather_code[i]) + '</span><span class="r">' + (pr > 0 ? String(pr).replace('.', ',') + ' mm' : 'Opphold') + '</span></div>';
+      }).join('');
+      if (!cells) throw new Error('empty');
+      wxGrid.innerHTML = cells;
+      wxMsg.textContent = 'Prognose for julebordkvelden, fredag 11. desember:';
+      wxSrc.hidden = false;
+    } catch (e) {
+      wxGrid.innerHTML = '';
+      wxMsg.textContent = 'Værmeldingen for selve kvelden dukker opp her når den er tilgjengelig.';
+      if (wxNow.innerHTML === '') document.getElementById('wxsec').hidden = true;
+    }
+  };
+  loadWx();
+  setInterval(loadWx, 30 * 60000);
 }
 </script>
 </body>
