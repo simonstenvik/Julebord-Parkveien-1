@@ -137,7 +137,7 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
     <p class="kicker">Du er herved invitert til</p>
     <h1>Julebord <em>2026</em></h1>
     <p class="date">Fredag 11. desember</p>
-    <p class="intro">Finn frem pyntetøyet og det gode humøret. Vi starter med bobler, fortsetter med god middag og tar det videre ut på byen.</p>
+    <p class="intro">Finn frem pyntetøyet og det gode humøret. Vi starter med bobler, fortsetter med god middag og tar det mest sannsynlig videre ut på byen.</p>
     <div class="count" id="count" aria-live="polite"></div>
   </header>
 
@@ -145,7 +145,7 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
     <h2>Kveldens program</h2>
     <ol class="prog">
       <li>
-        <div class="t">19:00</div>
+        <div class="t">18:30</div>
         <div>
           <div class="what">Aperitiff</div>
           <div class="where">Parkveien 1, Trondheim</div>
@@ -164,7 +164,7 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
         <div class="t sm">Etterpå</div>
         <div>
           <div class="what">Bytur</div>
-          <div class="where">Kvelden avsluttes ute på byen</div>
+          <div class="where">Kvelden avsluttes mest sannsynlig ute på byen</div>
         </div>
       </li>
     </ol>
@@ -216,11 +216,11 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
 {
   const ev = {
     title: 'Julebord 2026',
-    start: '20261211T180000Z',
+    start: '20261211T173000Z',
     end: '20261211T230000Z',
-    startDate: new Date('2026-12-11T18:00:00Z'),
+    startDate: new Date('2026-12-11T17:30:00Z'),
     location: 'Parkveien 1, Trondheim',
-    details: '19:00 Aperitiff i Parkveien 1\n20:00 Julemiddag på Bakklandet Skydsstation\nEtterpå: Bytur\nAntrekk: Pent\nArrangør: Festkomiteen i Parkveien 1'
+    details: '18:30 Aperitiff i Parkveien 1\n20:00 Julemiddag på Bakklandet Skydsstation\nEtterpå: Sannsynligvis bytur\nAntrekk: Pent\nArrangør: Festkomiteen i Parkveien 1'
   };
 
   const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
@@ -233,7 +233,7 @@ h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-siz
 
   const o = 'https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent'
     + '&subject=' + encodeURIComponent(ev.title)
-    + '&startdt=2026-12-11T18:00:00Z&enddt=2026-12-11T23:00:00Z'
+    + '&startdt=2026-12-11T17:30:00Z&enddt=2026-12-11T23:00:00Z'
     + '&body=' + encodeURIComponent(ev.details)
     + '&location=' + encodeURIComponent(ev.location);
   document.getElementById('ocal').href = o;
